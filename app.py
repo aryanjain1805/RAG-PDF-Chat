@@ -1,10 +1,13 @@
-from rag_pipeline import load_pdf, chunk_documents
+from rag_pipeline import load_pdf, chunk_documents,create_vector_store
 
 docs = load_pdf("data/Final Report.pdf")
 chunks = chunk_documents(docs)
 
-print("Total pages:", len(docs))
-print("Total chunks:", len(chunks))
+vector_db = create_vector_store(chunks)
 
-print("\nFirst chunk:\n")
-print(chunks[0].page_content[:300])
+query = "What is this document about?"
+
+results = vector_db.similarity_search(query)
+
+print("\nTop result:\n")
+print(results[0].page_content[:300])
