@@ -1,13 +1,15 @@
-from rag_pipeline import load_pdf, chunk_documents,create_vector_store
+from rag_pipeline import load_pdf, chunk_documents,create_vector_store, generate_answer
 
 docs = load_pdf("data/Final Report.pdf")
 chunks = chunk_documents(docs)
 
 vector_db = create_vector_store(chunks)
 
-query = "What is this document about?"
+query = input("Ask something about the PDF: ")
 
-results = vector_db.similarity_search(query)
+retrieved_docs = vector_db.similarity_search(query)
 
-print("\nTop result:\n")
-print(results[0].page_content[:300])
+answer = generate_answer(query, retrieved_docs)
+
+print("\nAnswer:\n")
+print(answer)
